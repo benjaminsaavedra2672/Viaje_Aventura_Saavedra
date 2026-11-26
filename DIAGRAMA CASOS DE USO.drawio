@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="CRUD de Destinos" id="crud">
+    <mxGraphModel dx="1406" dy="832" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-1" parent="1" style="html=1;whiteSpace=wrap;fillColor=none;verticalAlign=top;fontStyle=1;" value="Viajes Aventura" vertex="1">
+          <mxGeometry height="680" width="700" x="1468.4848484848485" y="783.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-2" parent="1" style="html=1;whiteSpace=wrap;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" value="Administrador" vertex="1">
+          <mxGeometry height="100" width="100" x="1140.0048484848485" y="1038.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-3" parent="1" style="html=1;whiteSpace=wrap;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" value="Cliente" vertex="1">
+          <mxGeometry height="100" width="100" x="2340.0048484848485" y="939.9951515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-33" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-4" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-4" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Registrar destino" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="823.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-34" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-6" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-6" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Consultar destinos" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="908.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-35" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-8" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1080" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-8" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Modificar destino" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="993.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-36" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-10" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1090" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-10" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Retirar destino" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="1078.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-37" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-12" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-12" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Preparar paquete y salida" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="1163.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-38" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-14" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-14" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Registrar avance individual" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="1248.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-39" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-16" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-16" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Consultar pasajeros por filtros" vertex="1">
+          <mxGeometry height="60" width="220" x="1548.4848484848485" y="1333.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-26" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-18" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="JaT1Dpza1PBt4g1yRRqQ-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-18" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Registrarse e iniciar sesión" vertex="1">
+          <mxGeometry height="60" width="220" x="1898.4848484848485" y="823.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-27" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-20" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2340" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-20" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Consultar paquetes y disponibilidad" vertex="1">
+          <mxGeometry height="60" width="220" x="1898.4848484848485" y="908.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-28" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-22" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2340" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-22" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Reservar y registrar pasajeros" vertex="1">
+          <mxGeometry height="60" width="220" x="1898.4848484848485" y="993.5151515151515" as="geometry" />
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-29" edge="1" parent="1" source="JaT1Dpza1PBt4g1yRRqQ-24" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2340" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JaT1Dpza1PBt4g1yRRqQ-24" parent="1" style="html=1;whiteSpace=wrap;ellipse;" value="Consultar historial e itinerario" vertex="1">
+          <mxGeometry height="60" width="220" x="1898.4848484848485" y="1078.5151515151515" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
