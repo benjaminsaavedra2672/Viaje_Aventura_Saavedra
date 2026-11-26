@@ -1,0 +1,6 @@
+test_flow (test_destinations.TestCRUD.test_flow) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.078s
+
+OK

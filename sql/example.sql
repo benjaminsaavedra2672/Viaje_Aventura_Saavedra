@@ -1,0 +1,10 @@
+INSERT INTO users VALUES (1,'Ana','ana@example.test','DEMO_NO_LOGIN','client'),(2,'Administrador','admin@example.test','DEMO_NO_LOGIN','admin');
+INSERT INTO destinations VALUES (1,'Santiago','Chile',100,1),(2,'Mendoza','Argentina',200,1),(3,'Buenos Aires','Argentina',300,0);
+INSERT INTO packages VALUES (1,'Ruta Andes');
+INSERT INTO package_destinations VALUES (1,1,1,1,'Llegada',1,1),(2,1,2,2,'Visita',2,3),(3,1,3,3,'Cierre',4,5);
+INSERT INTO package_departures VALUES (1,1,'2026-12-01','2026-12-05',500,3),(2,1,'2027-01-01','2027-01-05',600,5);
+INSERT INTO departure_stages VALUES (1,1,1,'Santiago','Chile','Llegada','2026-12-01','2026-12-01'),(2,1,2,'Mendoza','Argentina','Visita','2026-12-02','2026-12-03'),(3,1,3,'Buenos Aires','Argentina','Cierre','2026-12-04','2026-12-05'),(4,2,1,'Santiago','Chile','Llegada','2027-01-01','2027-01-01'),(5,2,2,'Mendoza','Argentina','Visita','2027-01-02','2027-01-03');
+INSERT INTO reservations VALUES (1,1,1,'2026-11-20',500,'confirmed');
+INSERT INTO passengers VALUES (1,'Ana','DEMO1'),(2,'Luis','DEMO2');
+INSERT INTO reservation_passengers VALUES (1,1,1,1,'travelling'),(2,1,1,2,'pending');
+INSERT INTO reservation_stages VALUES (1,1,1,1,'completed','2026-12-01 09:00:00','2026-12-01 10:00:00',2),(2,1,1,2,'current','2026-12-02 09:00:00',NULL,2),(3,1,1,3,'pending',NULL,NULL,NULL),(4,2,1,1,'pending',NULL,NULL,NULL),(5,2,1,2,'pending',NULL,NULL,NULL),(6,2,1,3,'pending',NULL,NULL,NULL);

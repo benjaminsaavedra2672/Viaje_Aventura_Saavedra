@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Modelo físico v2">
+    <mxGraphModel page="1" pageWidth="1900" pageHeight="1400" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;name: VARCHAR(100) NOT NULL&lt;br&gt;email: VARCHAR(254) NOT NULL&lt;br&gt;password_hash: VARCHAR(255) NOT NULL&lt;br&gt;role: VARCHAR(10) NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="destinations" value="&lt;b&gt;destinations&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;name: VARCHAR(100) NOT NULL&lt;br&gt;location: VARCHAR(100) NOT NULL&lt;br&gt;cost: DECIMAL(12,2) NOT NULL&lt;br&gt;active: INTEGER NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="30" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="packages" value="&lt;b&gt;packages&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;name: VARCHAR(100) NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="30" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="package_destinations" value="&lt;b&gt;package_destinations&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;package_id: INTEGER FK NOT NULL&lt;br&gt;destination_id: INTEGER FK NOT NULL&lt;br&gt;stage_order: INTEGER NOT NULL&lt;br&gt;stage_name: VARCHAR(100) NOT NULL&lt;br&gt;planned_start_day: INTEGER NOT NULL&lt;br&gt;planned_end_day: INTEGER NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="320" width="310" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="package_departures" value="&lt;b&gt;package_departures&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;package_id: INTEGER FK NOT NULL&lt;br&gt;start_date: DATE NOT NULL&lt;br&gt;end_date: DATE NOT NULL&lt;br&gt;price: DECIMAL(12,2) NOT NULL&lt;br&gt;capacity: INTEGER NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="320" width="310" height="159" as="geometry" />
+        </mxCell>
+        <mxCell id="departure_stages" value="&lt;b&gt;departure_stages&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;departure_id: INTEGER FK NOT NULL&lt;br&gt;stage_order: INTEGER NOT NULL&lt;br&gt;destination_name: VARCHAR(100) NOT NULL&lt;br&gt;location: VARCHAR(100) NOT NULL&lt;br&gt;stage_name: VARCHAR(100) NOT NULL&lt;br&gt;planned_start_date: DATE NOT NULL&lt;br&gt;planned_end_date: DATE NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="320" width="310" height="197" as="geometry" />
+        </mxCell>
+        <mxCell id="reservations" value="&lt;b&gt;reservations&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;user_id: INTEGER FK NOT NULL&lt;br&gt;departure_id: INTEGER FK NOT NULL&lt;br&gt;reservation_date: DATE NOT NULL&lt;br&gt;booked_price: DECIMAL(12,2) NOT NULL&lt;br&gt;status: VARCHAR(12) NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="320" width="310" height="159" as="geometry" />
+        </mxCell>
+        <mxCell id="passengers" value="&lt;b&gt;passengers&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;name: VARCHAR(100) NOT NULL&lt;br&gt;document: VARCHAR(40) NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="680" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_passengers" value="&lt;b&gt;reservation_passengers&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;reservation_id: INTEGER FK NOT NULL&lt;br&gt;departure_id: INTEGER FK NOT NULL&lt;br&gt;passenger_id: INTEGER FK NOT NULL&lt;br&gt;status: VARCHAR(12) NOT NULL" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="680" width="310" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_stages" value="&lt;b&gt;reservation_stages&lt;/b&gt;&lt;hr&gt;id: INTEGER PK&lt;br&gt;reservation_passenger_id: INTEGER FK NOT NULL&lt;br&gt;departure_id: INTEGER FK NOT NULL&lt;br&gt;stage_id: INTEGER FK NOT NULL&lt;br&gt;status: VARCHAR(12) NOT NULL&lt;br&gt;started_at: DATETIME&lt;br&gt;finished_at: DATETIME&lt;br&gt;responsible_id: INTEGER FK" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eaf2f7;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="680" width="310" height="197" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="1 : 0..*" edge="1" parent="1" source="destinations" target="package_destinations" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="1 : 0..*" edge="1" parent="1" source="packages" target="package_destinations" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="1 : 0..*" edge="1" parent="1" source="packages" target="package_departures" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="1 : 0..*" edge="1" parent="1" source="package_departures" target="departure_stages" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="1 : 0..*" edge="1" parent="1" source="package_departures" target="reservations" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="1 : 0..*" edge="1" parent="1" source="users" target="reservations" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="1 : 0..*" edge="1" parent="1" source="passengers" target="reservation_passengers" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="1 : 0..*" edge="1" parent="1" source="reservations" target="reservation_passengers" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="1 : 0..*" edge="1" parent="1" source="departure_stages" target="reservation_stages" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="1 : 0..*" edge="1" parent="1" source="reservation_passengers" target="reservation_stages" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="1 : 0..*" edge="1" parent="1" source="users" target="reservation_stages" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

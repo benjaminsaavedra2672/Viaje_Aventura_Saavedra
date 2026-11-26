@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Casos de uso">
+    <mxGraphModel page="1" pageWidth="1900" pageHeight="1400" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="Viajes Aventura" style="html=1;whiteSpace=wrap;fillColor=none;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="700" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Administrador" style="html=1;whiteSpace=wrap;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20" y="240" width="100" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="Cliente" style="html=1;whiteSpace=wrap;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="240" width="100" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="u0" value="Registrar destino" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" edge="1" parent="1" source="admin" target="u0" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="Consultar destinos" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="145" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" edge="1" parent="1" source="admin" target="u1" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="Modificar destino" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="230" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" edge="1" parent="1" source="admin" target="u2" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" value="Retirar destino" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="315" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" edge="1" parent="1" source="admin" target="u3" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" value="Preparar paquete y salida" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="400" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" edge="1" parent="1" source="admin" target="u4" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" value="Registrar avance individual" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="485" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" edge="1" parent="1" source="admin" target="u5" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u6" value="Consultar pasajeros por filtros" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="570" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" edge="1" parent="1" source="admin" target="u6" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u7" value="Registrarse e iniciar sesión" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="650" y="60" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" edge="1" parent="1" source="client" target="u7" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u8" value="Consultar paquetes y disponibilidad" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="650" y="145" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" edge="1" parent="1" source="client" target="u8" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u9" value="Reservar y registrar pasajeros" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="650" y="230" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" edge="1" parent="1" source="client" target="u9" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u10" value="Consultar historial e itinerario" style="html=1;whiteSpace=wrap;ellipse;fillColor=#eaf2f7;" vertex="1" parent="1">
+          <mxGeometry x="650" y="315" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" edge="1" parent="1" source="client" target="u10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
