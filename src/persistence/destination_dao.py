@@ -3,7 +3,7 @@ class DestinationDAO:
     def run(self, sql, args=(), read=False):
         cursor=self.db.cursor()
         try:
-            cursor.execute(sql.replace('?', '%s') if self.engine=='mysql' else sql,args)
+            cursor.execute(sql.replace('?', '%s') if self.engine!='sqlite' else sql,args)
             if read:
                 rows=cursor.fetchall(); self.db.commit(); return rows
             result=cursor.lastrowid if sql.startswith('INSERT') else cursor.rowcount

@@ -11,7 +11,7 @@ def connect(engine='sqlite', path=None):
         db = sqlite3.connect(path)
         db.execute('PRAGMA foreign_keys=ON')
         return db
-    if engine != 'mysql':
+    if engine not in ('mysql','mariadb'):
         raise ValueError('Motor no válido')
     import mysql.connector
     return mysql.connector.connect(host=os.getenv('MYSQL_HOST','localhost'), port=int(os.getenv('MYSQL_PORT','3306')), user=os.getenv('MYSQL_USER','root'), password=os.getenv('MYSQL_PASSWORD',''), database=os.getenv('MYSQL_DATABASE','viajes_aventura'))
@@ -19,7 +19,7 @@ def connect(engine='sqlite', path=None):
 def initialize(db, engine):
     cursor = db.cursor()
     try:
-        for statement in (ROOT / 'sql' / f'{engine}.sql').read_text().split(';'):
+        for statement in (ROOT / 'sql' / f'{"sqlite" if engine == "sqlite" else "mysql"}.sql').read_text().split(';'):
             if statement.strip(): cursor.execute(statement)
         db.commit()
     finally: cursor.close()

@@ -1,17 +1,23 @@
-# Viajes Aventura — Sprint 2
-TI3021, Unidad 4, semana 2. CRUD de destinos por capas; diseño integrado de destinos, paquetes y reservas. No incluye todavía autenticación ni CRUD de paquetes/reservas.
+# Viajes Aventura — TI3021
 
-## Ejecutar
-Python 3.10+. Desde la raíz: `python src/main.py` (SQLite automático). Para MySQL instalar `python -m pip install -r requirements.txt`, crear una base vacía `CREATE DATABASE viajes_aventura CHARACTER SET utf8mb4;` y configurar variables de entorno según `.env.example`. En PowerShell: `$env:MYSQL_USER='root'`, `$env:MYSQL_PASSWORD='tu_clave'`, `$env:MYSQL_DATABASE='viajes_aventura'`. Ejecutar `python src/main.py --engine mysql`. El archivo .env.example es referencia, no se carga automáticamente. No subir credenciales. Usar una base nueva si existe un esquema antiguo: no se incluye migración.
+Aplicación Tkinter por capas. Windows (PowerShell), desde la raíz:
 
-## Pruebas
-`python -m unittest discover -s tests -v` y `python docs/validate.py`. SQLite comprobado; MySQL requiere servidor externo y repetir registrar Santiago, Mendoza y Buenos Aires, buscar, modificar, retirar, intentar duplicado y nombre vacío, cerrar y reabrir. Guardar evidencia real. `sql/example.sql` es un conjunto ficticio para una base vacía, no ejecutar sobre datos existentes.
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m src.main
+```
 
-## Arquitectura
-src/presentation (menú), src/services (casos de uso), src/domain (validación de entidad), src/persistence (DAO y conexión). El servicio utiliza dominio y DAO; el DAO usa el motor seleccionado. Scripts en sql, diseño y validación en docs. Retiro lógico preserva relaciones. 
+SQLite funciona sin servidor. En la primera ejecución, pulsa Configurar administrador inicial y crea una contraseña propia. Registra clientes desde la pantalla de acceso. No hay contraseñas predeterminadas.
 
-## Entrega
-Revisar diagramas y reglas con el equipo. Subir rama sprint-2, abrir PR hacia main, solicitar aprobación y enlazar commit/PR en Jira. No se ha publicado ni aprobado ningún PR. Ver docs/README.md para decisiones y docs/Sprint1.md para README anterior.
+Para MySQL 8 o MariaDB 10.6+, crea una base vacía en el servidor con `CREATE DATABASE viajes_aventura CHARACTER SET utf8mb4;` y concede permisos sobre ella a tu usuario local. Edita `.env`: DB_ENGINE=mysql o mariadb, MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE. El mismo conector usa el protocolo MySQL para ambos. Reinicia la aplicación. Las tablas se crean automáticamente. Cada motor tiene datos independientes; no hay sincronización automática. No publiques `.env`.
 
-## Diagramas editables y requisitos
-Abrir los siete archivos `.drawio` de `docs/diagramas/` en diagrams.net. El modelo v1 es el boceto de clases original; el v2 incorpora los cambios documentados en `docs/requerimientos.md`. Los métodos UML de paquetes y reservas representan diseño futuro. Para la prueba MySQL, utilizar una base de datos de pruebas vacía y ejecutar `python -m tests.mysql_smoke`. La evidencia SQLite está en `docs/pruebas.txt` y `docs/evidencia_validacion.txt`.
+Demostración: crea Santiago (100), Mendoza (200) y Buenos Aires (300); edita un destino y retira otro no utilizado. Crea paquete con dos IDs activos en orden. Programa salida futura de dos días y tres cupos. Registra Ana y Pedro; Ana reserva dos pasajeros, Pedro intenta dos (rechazo) y luego uno (éxito). Administrador avanza etapas de Ana; cliente consulta historial. Reinicia y verifica. Repite en cada motor.
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Los tests automatizados usan SQLite temporal. MySQL/MariaDB requieren servidor real y comprobación manual. Los scripts SQL están en sql/. Los diagramas originales se conservan en docs/diagramas; los modelos actualizados se encuentran en docs/models.md. No ejecutar example.sql sobre datos reales.
