@@ -11,9 +11,27 @@ URLS={'Escapada a Mendoza':'https://images.unsplash.com/photo-1500530855697-b586
 def photo_path(name): return ROOT/'assets'/('package_'+sha256(name.encode()).hexdigest()[:16]+'.jpg')
 def save_photo(name,path):
     with Image.open(path) as im: ImageOps.fit(im.convert('RGB'),(900,420)).save(photo_path(name),quality=90)
-def package_photo(name,index):
-    path=photo_path(name)
-    return Image.open(path if path.exists() else ROOT/'assets'/f'landscape{index%3}.png')
+
+def package_photo(name, index):
+    path = photo_path(name)
+
+    # 1. Intentar cargar la imagen descargada
+    try:
+        if path.exists():
+            return Image.open(path).convert("RGB")
+
+        # 2. Buscar una imagen alternativa
+        fallback = ROOT / 'assets' / f'landscape{index % 3}.png'
+
+        if fallback.exists():
+            return Image.open(fallback).convert("RGB")
+
+        # 3. Si no existe ninguna imagen, devolver None
+        return None
+
+    except (FileNotFoundError, OSError):
+        return None
+
 def load_online(label,name,size):
     if photo_path(name).exists() or name not in URLS:return
     q=Queue()

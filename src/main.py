@@ -180,7 +180,19 @@ class Application(ModernMixin, FlightPages):
             self.tree.insert('', 'end',iid=str(i),values=row)
             card=tk.Frame(grid,bg='white',padx=12,pady=12); card.grid(row=i//2,column=i%2,padx=8,pady=8,sticky='nsew')
             from src.presentation.photos import package_photo
-            photo=ImageTk.PhotoImage(ImageOps.fit(package_photo(row[1],i),(290,135))); self.photos.append(photo)
+            #photo=ImageTk.PhotoImage(ImageOps.fit(package_photo(row[1],i),(290,135))); self.photos.append(photo)
+            
+            img = package_photo(row[1], i)
+
+            if img is not None:
+                photo = ImageTk.PhotoImage(
+                    ImageOps.fit(img, (290, 135))
+                )
+                self.photos.append(photo)
+                # Aquí conserva tu código actual para mostrar la foto
+            else:
+                photo = None
+                
             image_label=tk.Label(card,image=photo,bg='white'); image_label.pack()
             from src.presentation.photos import load_online
             load_online(image_label,row[1],(290,135))
