@@ -21,5 +21,7 @@ def initialize(db, engine):
     try:
         for statement in (ROOT / 'sql' / f'{"sqlite" if engine == "sqlite" else "mysql"}.sql').read_text().split(';'):
             if statement.strip(): cursor.execute(statement)
+        cursor.execute('CREATE TABLE IF NOT EXISTS app_settings (name VARCHAR(100) PRIMARY KEY)')
+        cursor.execute('CREATE TABLE IF NOT EXISTS flight_cancellations (booking_id INTEGER PRIMARY KEY, cancelled_at VARCHAR(32) NOT NULL, FOREIGN KEY(booking_id) REFERENCES flight_bookings(id))')
         db.commit()
     finally: cursor.close()

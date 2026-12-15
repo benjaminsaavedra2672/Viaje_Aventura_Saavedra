@@ -110,7 +110,7 @@ class TravelService:
                     passenger_id=existing[0]
                 else:
                     self.repo.execute(c,'INSERT INTO passengers(name,document) VALUES (?,?)',(name,document)); passenger_id=c.lastrowid
-                if self.repo.execute(c,'SELECT id FROM reservation_passengers WHERE departure_id=? AND passenger_id=?',(departure_id,passenger_id)).fetchone(): raise ValueError('El pasajero ya tiene reserva para esta salida.')
+                if self.repo.execute(c,"SELECT rp.id FROM reservation_passengers rp JOIN reservations r ON r.id=rp.reservation_id WHERE rp.departure_id=? AND rp.passenger_id=? AND r.status='confirmed'",(departure_id,passenger_id)).fetchone(): raise ValueError('El pasajero ya tiene reserva para esta salida.')
                 self.repo.execute(c,"INSERT INTO reservation_passengers(reservation_id,departure_id,passenger_id,status) VALUES (?,?,?,'pending')",(reservation_id,departure_id,passenger_id)); rp_id=c.lastrowid
                 for (stage_id,) in stages:
                     self.repo.execute(c,"INSERT INTO reservation_stages(reservation_passenger_id,departure_id,stage_id,status) VALUES (?,?,?,'pending')",(rp_id,departure_id,stage_id))
@@ -118,10 +118,10 @@ class TravelService:
 
     def reservations(self):
         user_id=self.require()
-        sql='SELECT r.id,p.name,d.start_date,u.name,r.booked_price,COUNT(rp.id),r.booked_price*COUNT(rp.id) FROM reservations r JOIN users u ON u.id=r.user_id JOIN package_departures d ON d.id=r.departure_id JOIN packages p ON p.id=d.package_id JOIN reservation_passengers rp ON rp.reservation_id=r.id'
+        sql='SELECT r.id,p.name,d.start_date,u.name,r.booked_price,COUNT(rp.id),r.booked_price*COUNT(rp.id),r.status FROM reservations r JOIN users u ON u.id=r.user_id JOIN package_departures d ON d.id=r.departure_id JOIN packages p ON p.id=d.package_id JOIN reservation_passengers rp ON rp.reservation_id=r.id'
         args=()
         if self.account.role=='client': sql+=' WHERE r.user_id=?'; args=(user_id,)
-        return self.repo.query(sql+' GROUP BY r.id,p.name,d.start_date,u.name,r.booked_price ORDER BY r.id',args)
+        return self.repo.query(sql+' GROUP BY r.id,p.name,d.start_date,u.name,r.booked_price,r.status ORDER BY r.id',args)
 
     def history(self,reservation_id):
         user_id=self.require()
@@ -133,7 +133,7 @@ class TravelService:
     def advance(self,stage_id):
         admin=self.require('admin')
         with self.repo.transaction() as c:
-            row=self.repo.execute(c,'SELECT reservation_passenger_id,status FROM reservation_stages WHERE id=?',(stage_id,)).fetchone()
+            row=self.repo.execute(c,"SELECT rs.reservation_passenger_id,rs.status FROM reservation_stages rs JOIN reservation_passengers rp ON rp.id=rs.reservation_passenger_id JOIN reservations r ON r.id=rp.reservation_id WHERE rs.id=? AND r.status='confirmed'",(stage_id,)).fetchone()
             if not row: raise ValueError('Etapa inexistente.')
             rp_id,status=row
             lock='' if self.repo.engine=='sqlite' else ' FOR UPDATE'
@@ -156,3 +156,38 @@ class TravelService:
         if package_id: sql+=' AND p.id=?'; args.append(package_id)
         if status: sql+=' AND rp.status=?'; args.append(status)
         return self.repo.query(sql,args)
+
+    def cancel(self,reservation_id):
+        user=self.require()
+        with self.repo.transaction() as c:
+            lock='' if self.repo.engine=='sqlite' else ' FOR UPDATE'
+            row=self.repo.execute(c,'SELECT departure_id,user_id,status FROM reservations WHERE id=?',(reservation_id,)).fetchone()
+            if not row or (self.account.role=='client' and row[1]!=user): raise ValueError('Reserva inexistente o sin permiso.')
+            departure=self.repo.execute(c,'SELECT start_date FROM package_departures WHERE id=?'+lock,(row[0],)).fetchone()
+            if str(departure[0])<str(date.today()): raise ValueError('La salida ya comenzó.')
+            if self.repo.execute(c,"SELECT id FROM reservation_passengers WHERE reservation_id=? AND status<>'pending'",(reservation_id,)).fetchone(): raise ValueError('El viaje ya comenzó.')
+            self.repo.execute(c,"UPDATE reservations SET status='cancelled' WHERE id=? AND status='confirmed'",(reservation_id,))
+            if not c.rowcount: raise ValueError('Reserva ya cancelada.')
+
+    def edit_package(self, package_id, name, destination_ids):
+        self.require('admin')
+        if not name.strip() or len(name)>100 or len(destination_ids)<2 or len(set(destination_ids))!=len(destination_ids): raise ValueError('Ingresa un nombre y al menos dos destinos distintos.')
+        with self.repo.transaction() as c:
+            if not self.repo.execute(c,'SELECT id FROM packages WHERE id=?',(package_id,)).fetchone(): raise ValueError('Paquete inexistente.')
+            # Existing departures retain their itinerary; keep the contracted package name stable.
+            if self.repo.execute(c,'SELECT id FROM package_departures WHERE package_id=?',(package_id,)).fetchone():
+                old=self.repo.execute(c,'SELECT name FROM packages WHERE id=?',(package_id,)).fetchone()[0]
+                if old!=name.strip(): raise ValueError('No se puede renombrar un paquete con salidas históricas.')
+            self.repo.execute(c,'UPDATE packages SET name=? WHERE id=?',(name.strip(),package_id))
+            self.repo.execute(c,'DELETE FROM package_destinations WHERE package_id=?',(package_id,))
+            for order,destination_id in enumerate(destination_ids,1):
+                row=self.repo.execute(c,'SELECT name FROM destinations WHERE id=? AND active=1',(destination_id,)).fetchone()
+                if not row: raise ValueError('Destino inexistente o retirado.')
+                self.repo.execute(c,'INSERT INTO package_destinations(package_id,destination_id,stage_order,stage_name,planned_start_day,planned_end_day) VALUES (?,?,?,?,?,?)',(package_id,destination_id,order,row[0],order,order))
+
+    def remove_package(self,package_id):
+        self.require('admin')
+        with self.repo.transaction() as c:
+            if self.repo.execute(c,'SELECT id FROM package_departures WHERE package_id=?',(package_id,)).fetchone(): raise ValueError('El paquete tiene salidas; conserva su historial.')
+            self.repo.execute(c,'DELETE FROM package_destinations WHERE package_id=?',(package_id,))
+            self.repo.execute(c,'DELETE FROM packages WHERE id=?',(package_id,))

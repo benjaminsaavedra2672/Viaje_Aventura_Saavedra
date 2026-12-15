@@ -23,4 +23,4 @@ class IntegratedTest(unittest.TestCase):
             s.login('admin@test.cl','Password123'); stages=s.history(r)
             with self.assertRaises(ValueError): s.advance(stages[1][0])
             s.advance(stages[0][0]); s.advance(stages[0][0]); db.close()
-            db=connect('sqlite',path); s=TravelService(Repository(db,'sqlite')); s.login('ana@test.cl','Password123'); self.assertEqual(s.history(r)[0][4],'completed'); self.assertEqual(s.reservations()[0][-1],600); db.close()
+            db=connect('sqlite',path); s=TravelService(Repository(db,'sqlite')); s.login('ana@test.cl','Password123'); self.assertEqual(s.history(r)[0][4],'completed'); self.assertEqual(s.reservations()[0][-2],600); db.close()
